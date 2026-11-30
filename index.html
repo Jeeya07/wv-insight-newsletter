@@ -56,7 +56,7 @@
   .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:36px;flex-wrap:wrap}
   .sec-head h2{font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.8px}
   .sec-head p{color:var(--gray);font-size:15px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:stretch}
 
   /* 사진 카드 */
   .card{background:var(--card);border:2px solid var(--ink);display:flex;flex-direction:column;transition:border-color 200ms var(--ease),box-shadow 200ms var(--ease)}
@@ -75,13 +75,13 @@
   .label{font-size:13px;color:var(--orange-dk)}
   .card h3{margin-top:8px;font-size:23px;font-weight:900;letter-spacing:-.6px;line-height:1.35}
   .desc{margin-top:10px;font-size:15.5px;color:var(--gray)}
-  .stats{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px}
+  .stats{margin:18px 0 22px;padding-top:14px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px}
   .stat{display:flex;align-items:baseline;gap:8px}
   .stat b{font-size:22px;font-weight:900;color:var(--orange-dk);letter-spacing:-.5px}
   .stat span{font-size:13.5px;color:var(--gray)}
   .flow b{font-size:20px;font-weight:900;color:var(--orange-dk);letter-spacing:-.5px;display:block}
   .flow span{font-size:13px;color:var(--gray)}
-  .toggle{margin-top:22px;border:0;border-top:1px solid var(--line);background:none;font:inherit;display:flex;justify-content:space-between;align-items:center;padding:16px 0 18px;cursor:pointer;font-size:15px;font-weight:700;color:var(--ink);width:100%;text-align:left}
+  .toggle{margin-top:auto;border:0;border-top:1px solid var(--line);background:none;font:inherit;display:flex;justify-content:space-between;align-items:center;padding:16px 0 18px;cursor:pointer;font-size:15px;font-weight:700;color:var(--ink);width:100%;text-align:left}
   .toggle .pm{font-size:22px;line-height:1;transition:transform 200ms var(--ease)}
   .card.open .toggle{color:var(--orange)}
   .card.open .toggle .pm{transform:rotate(45deg)}
@@ -132,6 +132,15 @@
   .cta-box p{color:var(--gray);margin-top:6px}
   .btn{display:inline-block;text-decoration:none;background:var(--orange);color:#fff;font-weight:700;padding:14px 26px;border-radius:999px;transition:background 160ms var(--ease)}
   .btn:hover{background:#e32c13}
+  .coffee{margin-top:28px;background:var(--midnight);color:#fff;padding:56px 40px;text-align:center;position:relative;overflow:hidden}
+  .coffee::before{content:"";position:absolute;left:-100px;bottom:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,85,21,.38),rgba(255,85,21,0) 70%)}
+  .coffee > *{position:relative}
+  .coffee-ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:30px}
+  .coffee .mono{display:block;font-size:12px;color:var(--orange);margin-bottom:8px}
+  .coffee h2{font-size:clamp(22px,3vw,32px);font-weight:900;letter-spacing:-.8px;line-height:1.35}
+  .coffee p{margin-top:12px;color:rgba(255,255,255,.75);font-size:15.5px}
+  .btn-lg{margin-top:28px;font-size:17px;padding:17px 34px;box-shadow:0 12px 30px -10px rgba(255,85,21,.6)}
+  @media (max-width:480px){ .coffee{padding:40px 20px} .coffee p br{display:none} .btn-lg{font-size:15.5px;padding:15px 22px} }
 
   footer{background:var(--midnight);color:rgba(255,255,255,.6);font-size:13px;padding:32px 0}
   footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -490,6 +499,13 @@
         </div>
         <a class="btn" href="https://www.worldvision.or.kr/supportGuide/enterpriseCSRLetter?tabScrollYn=Y" target="_blank" rel="noopener">지난 레터 보러 가기 →</a>
       </div>
+      <div class="coffee reveal">
+        <div class="coffee-ic" aria-hidden="true">☕</div>
+        <span class="mono">COFFEE CHAT</span>
+        <h2>우리 기업에 맞는 사회공헌, 함께 이야기해 볼까요?</h2>
+        <p>월드비전 기업파트너십 담당자가 부담 없는 커피챗으로 찾아갑니다.<br>궁금한 사업이나 고민을 남겨 주시면 일정을 조율해 연락드릴게요.</p>
+        <a class="btn btn-lg" href="https://forms.gle/5ejknfkAs5ts3afi9" target="_blank" rel="noopener">월드비전 담당자와 커피챗 신청하기 →</a>
+      </div>
     </div>
   </section>
 </main>
@@ -542,9 +558,21 @@
         if(c) c.scrollIntoView({behavior:'smooth',block:'nearest'});
       });
     });
-    // 화면 폭이 바뀌면 패널 위치를 다시 맞춘다
+    // 모든 카드를 가장 긴 카드와 같은 높이로 맞춘다
+    function equalize(){
+      cards.forEach(function(c){ c.style.height='auto'; });
+      var max=0;
+      cards.forEach(function(c){ max=Math.max(max,c.offsetHeight); });
+      cards.forEach(function(c){ c.style.height=max+'px'; });
+    }
+    equalize();
+    window.addEventListener('load',equalize);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(equalize);
+
+    // 화면 폭이 바뀌면 높이와 패널 위치를 다시 맞춘다
     var t; window.addEventListener('resize',function(){
       clearTimeout(t); t=setTimeout(function(){
+        equalize();
         if(!current) return;
         var panel=document.getElementById(current.dataset.panel);
         panel.classList.remove('show');
