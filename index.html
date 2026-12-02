@@ -34,6 +34,7 @@
   .top.solid{background:rgba(246,243,238,.92);backdrop-filter:blur(8px)}
   .logo{display:block;height:40px}
   .logo img{height:100%;width:auto;mix-blend-mode:multiply}
+  .top:not(.solid) .logo img{mix-blend-mode:normal;filter:brightness(0) invert(1)}
   .menu-btn{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
     border:1px solid var(--line);background:var(--white);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
     box-shadow:0 4px 14px -6px rgba(17,18,34,.25);transition:all 200ms var(--ease)}
@@ -230,6 +231,13 @@
   .go.primary .arrow{background:var(--orange);color:#fff;width:52px;height:52px}
   .go.primary:hover .pill{background:#e32c13;border-color:#e32c13}
   .go.primary:hover .arrow{background:#fff;color:var(--orange)}
+  .closing.cl-top{padding:140px 0 0}
+  .cl-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:260px;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(246,243,238,0) 0%,rgba(246,243,238,.08) 25%,rgba(246,243,238,.45) 60%,var(--paper) 100%)}
+  .cl-cue{position:relative;z-index:1;margin-top:90px;padding-bottom:170px;text-align:center;font-size:14px;letter-spacing:.02em;color:rgba(255,255,255,.6)}
+  .cl-cue b{display:block;margin:12px auto 0;width:1px;height:46px;background:rgba(255,255,255,.45);animation:cue 1.8s var(--ease) infinite}
+  .cl-top + .hero{padding-top:40px}
+  @media (max-width:720px){.closing.cl-top{padding-top:100px}.cl-cue{margin-top:64px;padding-bottom:130px}.cl-top::after{height:200px}}
   .cl-label{color:var(--orange-500);margin-bottom:20px;display:block}
   /* 마무리 버튼 두 개를 같은 크기로 */
   .cl-actions{align-items:stretch;width:100%;max-width:460px;justify-self:end}
@@ -307,6 +315,22 @@
 </nav>
 
 <main>
+  <!-- 커피챗 (맨 위) -->
+  <section class="closing cl-top">
+    <div class="wrap cl-grid">
+      <div class="rv">
+        <span class="eyebrow cl-label">Coffee Chat</span>
+        <h2>우리 기업에 맞는 사회공헌,<br><em>함께 이야기해 볼까요?</em></h2>
+        <p>월드비전 기업파트너십 담당자가 부담 없는 커피챗으로 찾아갑니다. 궁금한 사업이나 고민을 남겨 주시면 일정을 조율해 연락드릴게요.</p>
+      </div>
+      <div class="cl-actions rv">
+        <a class="go primary" href="https://forms.gle/5ejknfkAs5ts3afi9" target="_blank" rel="noopener"><span class="pill">월드비전 담당자와 커피챗 신청하기</span><span class="arrow">↗</span></a>
+        <a class="go light" href="https://www.worldvision.or.kr/supportGuide/enterpriseCSRLetter?tabScrollYn=Y" target="_blank" rel="noopener"><span class="pill">지난 임팩트 파트너십 레터 보기</span><span class="arrow">↗</span></a>
+      </div>
+    </div>
+    <div class="cl-cue" aria-hidden="true">아래로 내려 뉴스레터 읽기<b></b></div>
+  </section>
+
   <!-- 히어로 -->
   <section class="hero">
     <div class="dots" aria-hidden="true">
@@ -579,20 +603,6 @@
     </div>
   </section>
 
-  <!-- 마지막 -->
-  <section class="closing">
-    <div class="wrap cl-grid">
-      <div class="rv">
-        <span class="eyebrow cl-label">Coffee Chat</span>
-        <h2>우리 기업에 맞는 사회공헌,<br><em>함께 이야기해 볼까요?</em></h2>
-        <p>월드비전 기업파트너십 담당자가 부담 없는 커피챗으로 찾아갑니다. 궁금한 사업이나 고민을 남겨 주시면 일정을 조율해 연락드릴게요.</p>
-      </div>
-      <div class="cl-actions rv">
-        <a class="go primary" href="https://forms.gle/5ejknfkAs5ts3afi9" target="_blank" rel="noopener"><span class="pill">월드비전 담당자와 커피챗 신청하기</span><span class="arrow">↗</span></a>
-        <a class="go light" href="https://www.worldvision.or.kr/supportGuide/enterpriseCSRLetter?tabScrollYn=Y" target="_blank" rel="noopener"><span class="pill">지난 임팩트 파트너십 레터 보기</span><span class="arrow">↗</span></a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
