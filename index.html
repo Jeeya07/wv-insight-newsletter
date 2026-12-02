@@ -56,7 +56,7 @@
   .menu .menu-cta{margin-top:32px}
 
   /* ── 히어로: 거대한 세리프 + 사진 콜라주 ── */
-  .hero{position:relative;min-height:100vh;padding:130px 0 48px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+  .hero{position:relative;min-height:100vh;padding:130px 0 110px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
   .hero-title{position:relative;z-index:2;text-align:center;font-family:'Instrument Serif','Times New Roman',serif;font-weight:400;font-size:clamp(58px,8.6vw,156px);line-height:.92;letter-spacing:-.015em;color:var(--midnight);text-transform:uppercase}
   .hero-title em{font-style:italic;color:var(--orange)}
   .hero-title .sm{text-transform:none;font-style:italic;font-size:.5em;letter-spacing:0;margin-right:.08em;vertical-align:.12em}
@@ -64,19 +64,31 @@
   .hero-kr b{color:var(--orange);font-weight:700}
   .hero-title .line{display:block;white-space:nowrap}
   .hero-eyebrow{display:block;text-align:center;color:var(--grey-600);margin-bottom:28px}
+  .hero-intro{position:relative;z-index:1;max-width:820px;margin:0 auto clamp(64px,7vw,110px);padding:0 20px;text-align:center;font-family:var(--serif);font-size:clamp(19px,2vw,27px);line-height:1.65;font-weight:400;letter-spacing:-.02em;color:var(--midnight);word-break:keep-all}
+  .hero-intro mark{background:none;color:var(--orange);font-weight:600}
   .hero-sub{margin-top:44px;text-align:center;font-size:15px;color:var(--grey-600)}
   .hero-sub b{display:block;margin:10px auto 0;width:1px;height:42px;background:var(--grey-500);animation:cue 1.8s var(--ease) infinite}
   @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
   .hero-grid{width:100%;max-width:1440px;padding:0 3vw;display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr);gap:2.2vw;align-items:center}
-  .hero-grid img{object-fit:cover;will-change:transform}
-  .col{display:flex;flex-direction:column;gap:2.4vw}
-  .col.l .c2{width:78%;aspect-ratio:4/3;align-self:flex-start}
-  .col.l .c3{width:64%;aspect-ratio:4/3;align-self:flex-end}
-  .col.r .c4{width:64%;aspect-ratio:1;align-self:flex-end}
-  .col.r .c5{width:56%;aspect-ratio:3/4;align-self:flex-start}
+  .col{display:flex;flex-direction:column;gap:2.6vw}
   .mid{display:flex;flex-direction:column;align-items:center}
-  .mid .c1{width:clamp(180px,17vw,270px);aspect-ratio:4/3;margin-top:40px}
+  /* 사진 5장 모두 같은 크기(3:2) */
+  .hk{position:relative;display:block;width:clamp(170px,16vw,260px);aspect-ratio:3/2;padding:0;border:0;background:#2a2a35;cursor:pointer;overflow:hidden;will-change:transform;
+    box-shadow:0 14px 30px -18px rgba(17,18,34,.45);font:inherit}
+  .hk img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+  .hk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,18,34,0) 45%,rgba(17,18,34,.45) 100%);pointer-events:none}
+  .col.l .c2{align-self:flex-start}
+  .col.l .c3{align-self:flex-end}
+  .col.r .c5{align-self:flex-end}
+  .col.r .c4{align-self:flex-start}
+  .mid .c1{margin-top:40px}
+  .hk-pill{position:absolute;left:12px;bottom:12px;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;background:var(--orange);color:#fff;
+    font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700;line-height:1.2;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(255,85,21,.7);transition:background .2s,transform .2s}
+  .hk-pill b{font-family:'Inter',sans-serif;font-weight:700;opacity:.75}
+  .hk:hover img{transform:scale(1.06)}
+  .hk:hover .hk-pill{background:var(--midnight);transform:translateY(-2px)}
+  .hk:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
   .dots{position:absolute;inset:0;pointer-events:none;z-index:0}
   .dots i{position:absolute;display:block;border-radius:50%;will-change:transform}
@@ -192,6 +204,18 @@
   .cs-sum b{font-weight:700;color:var(--midnight)}
   .cs-sum span{display:block;margin-top:6px;font-family:var(--sans);font-size:12.5px;color:var(--grey-500)}
   .cs-sum+.blk{margin-top:28px}
+  @media (max-width:720px){.cs-modal{padding:0}.cs-dialog{max-height:100vh;height:100%;border:0}.cs-x{top:10px;margin:10px 10px -56px 0}}
+  /* 자세히 보기 팝업 */
+  .cs-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:4vh 4vw}
+  .cs-modal[hidden]{display:none}
+  .cs-dim{position:absolute;inset:0;background:rgba(17,18,34,.62);backdrop-filter:blur(3px);animation:dimIn .25s ease}
+  .cs-dialog{position:relative;width:min(1120px,100%);max-height:92vh;overflow:auto;overscroll-behavior:contain;background:var(--white);border:2px solid var(--orange);animation:popIn .32s var(--ease)}
+  .cs-dialog .cs-panel{margin-top:0;border:0;animation:none}
+  .cs-x{position:sticky;top:14px;float:right;margin:14px 14px -60px 0;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:var(--midnight);color:#fff;font-size:26px;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+  .cs-x:hover{background:var(--orange);transform:rotate(90deg)}
+  @keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes dimIn{from{opacity:0}to{opacity:1}}
+  body.modal-open{overflow:hidden}
   .cs-foot{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
   .cs-foot .go{margin-top:0;display:flex;align-items:center;gap:10px;max-width:100%}
   .cs-foot .go .pill{flex:0 1 auto;min-width:0;white-space:nowrap;font-size:clamp(14px,1.25vw,16px);font-weight:700;line-height:1.45;padding:15px 24px;border:1.5px solid var(--orange);color:var(--orange);background:var(--white)}
@@ -257,12 +281,14 @@
   }
 
   @media (max-width:900px){
-    .hero-grid{grid-template-columns:1fr;gap:28px;padding:0 20px}
-    .col{flex-direction:row;justify-content:center;gap:16px;align-items:flex-end}
-    .col.r{order:-1}
-    .col.l{order:1}
-    .col.l .c2,.col.l .c3,.col.r .c4,.col.r .c5{width:41%;align-self:auto}
-    .mid .c1{display:none}
+    .hero-grid{grid-template-columns:1fr 1fr;gap:14px;padding:0 20px;max-width:640px}
+    .col,.mid{display:contents}
+    .hero-title,.hero-kr{grid-column:1/-1}
+    .hero-kr{margin:18px 0 14px}
+    .hk{width:100%;margin:0;align-self:auto;transform:none!important}
+    .mid .c1{margin-top:0}
+    .c2{order:1}.c3{order:2}.c1{order:3}.c4{order:4}.c5{order:5;grid-column:1/-1;aspect-ratio:16/7}
+    .hk-pill{font-size:13px;padding:7px 13px;left:8px;bottom:8px}
     .dots i{scale:.6}
     .dots i:nth-child(2),.dots i:nth-child(4),.dots i:nth-child(5),.dots i:nth-child(6),.dots i:nth-child(7){display:none}
     .ch-grid,.cl-grid{grid-template-columns:1fr;gap:48px}
@@ -345,10 +371,11 @@
       <i data-speed="0.16"  style="width:40px;height:40px;right:5%;top:71%;background:#c98f5a"></i>
     </div>
     <span class="eyebrow hero-eyebrow">World Vision Impact Partnership Newsletter</span>
+    <p class="hero-intro">이슈는 빠르게 지나가도 아이의 삶은 천천히 달라집니다.<br>빠르게 바뀌는 사회의 흐름 속에서, <br>기업 사회공헌이 <mark>무엇에 집중해야 하는지</mark> <br>월드비전의 현장 사례와 함께 정리했습니다.</p>
     <div class="hero-grid">
-      <div class="col l" aria-hidden="true">
-        <img class="c2" data-speed="0.08" src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20260819/20260819141848-image.jpg" alt="">
-        <img class="c3" data-speed="-0.1" src="https://www.worldvision.or.kr/static/images/contents/support-comp-th01.jpg" alt="">
+      <div class="col l">
+        <button class="hk c2" type="button" data-case="case-1" data-speed="0.08" aria-label="01 라이프 ROI 자세히 보기"><img src="https://images.khan.co.kr/article/2026/09/23/news-p.v1.20260923.c2bcb0c6974040c7a77ff5bc44637ac8_P1.png" alt="" referrerpolicy="no-referrer" style="object-position:50% 35%"><span class="hk-pill"><b>01</b>라이프 ROI</span></button>
+        <button class="hk c3" type="button" data-case="case-2" data-speed="-0.1" aria-label="02 폼팩터 시프트 자세히 보기"><img src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20260630/20260630085933-image.jpg" alt="" style="object-position:50% 50%"><span class="hk-pill"><b>02</b>폼팩터 시프트</span></button>
       </div>
       <div class="mid">
         <h1 class="hero-title" aria-label="Five Keywords in CSR">
@@ -357,89 +384,20 @@
           <span class="line"><span class="sm">in</span> CSR</span>
         </h1>
         <p class="hero-kr">다섯 개의 <b>키워드</b>로 읽는 사회공헌의 다음 방향</p>
-        <img class="c1" src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20261117/20261117153324-image.jpg" alt="" aria-hidden="true">
+        <button class="hk c1" type="button" data-case="case-3" aria-label="03 해봄경제 자세히 보기"><img src="https://cdn.cupnews.kr/news/photo/202604/28875_45244_257.jpg" alt="" referrerpolicy="no-referrer" style="object-position:50% 50%"><span class="hk-pill"><b>03</b>해봄경제</span></button>
       </div>
-      <div class="col r" aria-hidden="true">
-        <img class="c4" data-speed="0.1" src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20260825/20260825145732-image.png" alt="">
-        <img class="c5" data-speed="-0.08" src="https://www.worldvision.or.kr/static/images/contents/support-comp-th02.jpg" alt="">
-      </div>
-    </div>
-    <div class="hero-sub">아래로 내려 읽어 보세요<b></b></div>
-  </section>
-
-  <!-- 소개 -->
-  <section class="intro">
-    <div class="wrap">
-      <div class="rule"></div>
-      <p class="rv">이슈는 빠르게 지나가도 아이의 삶은 천천히 달라집니다.<br>빠르게 바뀌는 사회의 흐름 속에서, <br>기업 사회공헌이 <mark>무엇에 집중해야 하는지</mark> <br>월드비전의 현장 사례와 함께 정리했습니다.<br></p>
-      <div class="toc rv">
-        <a class="pill" href="#case-1"><b>01</b>라이프 ROI</a>
-        <a class="pill" href="#case-2"><b>02</b>폼팩터 시프트</a>
-        <a class="pill" href="#case-3"><b>03</b>해봄경제</a>
-        <a class="pill" href="#case-4"><b>04</b>리:텐션 전략</a>
-        <a class="pill" href="#case-5"><b>05</b>안목자본</a>
+      <div class="col r">
+        <button class="hk c5" type="button" data-case="case-5" data-speed="-0.08" aria-label="05 안목자본 자세히 보기"><img src="https://www.worldvision.or.kr/static/images/contents/support-comp-banner.jpg" alt="" style="object-position:50% 50%"><span class="hk-pill"><b>05</b>안목자본</span></button>
+        <button class="hk c4" type="button" data-case="case-4" data-speed="0.1" aria-label="04 리:텐션 전략 자세히 보기"><img src="https://blogthumb.pstatic.net/MjAyNDA0MDNfMTMz/MDAxNzEyMTI4NjE4NDk1.HDgDhm8l6DTOxATu64_-d_L-zvXSylJSDCZlZRoNWL4g.LT5bzk2u6RYyXPRxhVMg5JoYNcqtUa5xUPUPAJ6FCA0g.JPEG/IMG_7760.jpeg?type=w2" alt="" referrerpolicy="no-referrer" style="object-position:50% 50%"><span class="hk-pill"><b>04</b>리:텐션 전략</span></button>
       </div>
     </div>
   </section>
 
-  <!-- ══════════ 사례 카드 ══════════ -->
-  <section class="cases" id="cases">
-    <div class="wrap">
-      <span class="eyebrow ch-num">Five keywords · Five cases</span>
-      <h2 class="cases-h">키워드마다, 월드비전과 기업이<br>함께 만든 변화가 있습니다.</h2>
-      <p class="cases-lede">카드를 누르면 사례의 문제와 해법, 성과와 파트너를 볼 수 있어요.</p>
-      <div class="cs-cards" role="tablist" aria-label="키워드별 사례">
-      <button class="cs-card" type="button" role="tab" id="tab-1" aria-controls="case-1" aria-selected="false" data-case="case-1">
-        <span class="cs-vis"><img src="https://images.khan.co.kr/article/2026/09/23/news-p.v1.20260923.c2bcb0c6974040c7a77ff5bc44637ac8_P1.png" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="cs-big">9<small>개국 치료비 지원</small></span></span>
-        <span class="cs-txt">
-          <span class="cs-ax">Keyword 01 · 라이프 ROI</span>
-          <span class="cs-name">JYP EDM 치료비지원</span>
-          <span class="cs-one">2021년 아시아 7개국에서 시작해 2024년 말 브라질·멕시코까지 넓혔습니다.</span>
-          <span class="cs-impact"><b>7개국</b> 아시아 2021~ <b>2개국</b> 남미 2024~</span>
-          <span class="cs-more">자세히 보기</span>
-        </span>
-      </button>
-      <button class="cs-card" type="button" role="tab" id="tab-2" aria-controls="case-2" aria-selected="false" data-case="case-2">
-        <span class="cs-vis"><img src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20260630/20260630085933-image.jpg" alt="" loading="lazy"><span class="cs-big">4<small>회 식생활 교육</small></span></span>
-        <span class="cs-txt">
-          <span class="cs-ax">Keyword 02 · 폼팩터 시프트 × 바이브 워킹</span>
-          <span class="cs-name">SK하이닉스 행복도시락</span>
-          <span class="cs-one">매주 전하는 도시락과 AI 건강 리포트, 4회의 식생활 교육으로 아이들의 건강한 성장을 살핍니다.</span>
-          <span class="cs-impact"><b>주 1회</b> 도시락 <b>4개</b> 함께한 기관</span>
-          <span class="cs-more">자세히 보기</span>
-        </span>
-      </button>
-      <button class="cs-card" type="button" role="tab" id="tab-3" aria-controls="case-3" aria-selected="false" data-case="case-3">
-        <span class="cs-vis"><img src="https://cdn.cupnews.kr/news/photo/202604/28875_45244_257.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="cs-big">AI<small>병해충 조기 진단</small></span></span>
-        <span class="cs-txt">
-          <span class="cs-ax">Keyword 03 · 해봄경제</span>
-          <span class="cs-name">딥비전스 AI 식량 안보 협력</span>
-          <span class="cs-one">NGO의 현장 경험과 소셜벤처의 AI 기술을 식량 위기 현장에 먼저 적용합니다.</span>
-          <span class="cs-impact"><b>100여 개국</b> 현장 네트워크 <b>CES 2024</b> 혁신상 기술</span>
-          <span class="cs-more">자세히 보기</span>
-        </span>
-      </button>
-      <button class="cs-card half" type="button" role="tab" id="tab-4" aria-controls="case-4" aria-selected="false" data-case="case-4">
-        <span class="cs-vis"><img src="https://blogthumb.pstatic.net/MjAyNDA0MDNfMTMz/MDAxNzEyMTI4NjE4NDk1.HDgDhm8l6DTOxATu64_-d_L-zvXSylJSDCZlZRoNWL4g.LT5bzk2u6RYyXPRxhVMg5JoYNcqtUa5xUPUPAJ6FCA0g.JPEG/IMG_7760.jpeg?type=w2" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="cs-big">16<small>개국 아시아 투어 무대</small></span></span>
-        <span class="cs-txt">
-          <span class="cs-ax">Keyword 04 · 리:텐션 전략</span>
-          <span class="cs-name">LG디스플레이 희망날개클럽</span>
-          <span class="cs-one">중학교 2학년에 첼로를 처음 잡은 아이가, 16개 아시아 국가를 도는 유스오케스트라 무대에 섰습니다.</span>
-          <span class="cs-impact"><b>4년</b> 대학 수석·전액 장학 <b>중2→대학</b> 장기 지원</span>
-          <span class="cs-more">자세히 보기</span>
-        </span>
-      </button>
-      <button class="cs-card half" type="button" role="tab" id="tab-5" aria-controls="case-5" aria-selected="false" data-case="case-5">
-        <span class="cs-vis"><img src="https://www.worldvision.or.kr/static/images/contents/support-comp-banner.jpg" alt="" loading="lazy"><span class="cs-big">100<small>여 개국 파트너십</small></span></span>
-        <span class="cs-txt">
-          <span class="cs-ax">Keyword 05 · 안목자본</span>
-          <span class="cs-name">월드비전 통합제안서</span>
-          <span class="cs-one">46개국 421개 사업장에서 약 40만 명의 아동과 기업 맞춤형 사업을 만들어 갑니다.</span>
-          <span class="cs-impact"><b>421개</b> 46개국 사업장 <b>6단계</b> 맞춤 제안 과정</span>
-          <span class="cs-more">자세히 보기</span>
-        </span>
-      </button>
-      </div>
+  <!-- 자세히 보기 팝업 (사진을 누르면 열림) -->
+    <div class="cs-modal" id="csModal" hidden>
+      <div class="cs-dim" data-close></div>
+      <div class="cs-dialog" role="dialog" aria-modal="true" aria-label="키워드 사례 자세히 보기">
+        <button class="cs-x" type="button" data-close aria-label="닫기">×</button>
     <div class="cs-panel" id="case-1" role="tabpanel" aria-labelledby="tab-1" hidden>
       <div class="cs-head">
         <span class="eyebrow ch-num">Keyword 01</span>
@@ -600,8 +558,8 @@
       </div>
       <div class="cs-foot"><a class="go" href="https://www.worldvision.or.kr/supportGuide/enterpriseSupportInfo?tabScrollYn=Y" target="_blank" rel="noopener"><span class="pill">월드비전 통합제안서 확인하기</span><span class="arrow">↗</span></a></div>
     </div>
+      </div>
     </div>
-  </section>
 
 </main>
 
@@ -672,33 +630,44 @@
 })();
 </script>
 <script>
-/* 사례 카드: 한 번에 하나의 상세만 열고, 같은 카드를 다시 누르면 닫습니다 */
+/* 키워드 사진·사례 카드를 누르면 자세히 보기가 팝업으로 뜹니다. × · 바깥 · Esc 로 닫기 */
 (function(){
-  var wrap=document.querySelector('.cs-cards'); if(!wrap) return;
-  var cards=[].slice.call(document.querySelectorAll('.cs-card')), panels=[].slice.call(document.querySelectorAll('.cs-panel'));
-  function select(id,scroll){
-    cards.forEach(function(c){ c.setAttribute('aria-selected',String(c.getAttribute('data-case')===id)); });
+  var modal=document.getElementById('csModal'); if(!modal) return;
+  var dialog=modal.querySelector('.cs-dialog');
+  var panels=[].slice.call(modal.querySelectorAll('.cs-panel'));
+  var cards=[].slice.call(document.querySelectorAll('.cs-card'));
+  var lastFocus=null;
+  function open(id){
+    if(!document.getElementById(id)) return;
+    lastFocus=document.activeElement;
     panels.forEach(function(p){ p.hidden=p.id!==id; });
-    wrap.classList.toggle('has-sel',!!id);
-    if(id&&scroll) document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+    cards.forEach(function(c){ c.setAttribute('aria-selected',String(c.getAttribute('data-case')===id)); });
+    modal.hidden=false; document.body.classList.add('modal-open');
+    dialog.scrollTop=0; modal.querySelector('.cs-x').focus({preventScroll:true});
   }
-  cards.forEach(function(c){
-    c.addEventListener('click',function(e){
+  function close(){
+    modal.hidden=true; document.body.classList.remove('modal-open');
+    cards.forEach(function(c){ c.setAttribute('aria-selected','false'); });
+    if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  document.querySelectorAll('.hk, .cs-card').forEach(function(el){
+    el.addEventListener('click',function(e){
       if(document.body.classList.contains('editing')&&e.target.closest('[contenteditable]')) return;
-      var id=c.getAttribute('data-case'), open=c.getAttribute('aria-selected')==='true';
-      select(open?null:id,!open);
+      open(el.getAttribute('data-case'));
     });
   });
   document.querySelectorAll('a[href^="#case-"]').forEach(function(a){
-    a.addEventListener('click',function(e){ var id=a.getAttribute('href').slice(1); if(document.getElementById(id)){ e.preventDefault(); select(id,true); } });
+    a.addEventListener('click',function(e){ var id=a.getAttribute('href').slice(1); if(document.getElementById(id)){ e.preventDefault(); open(id); } });
   });
+  modal.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click',close); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden) close(); });
 })();
 </script>
 <script>
 /* 편집 모드: 주소 끝에 ?edit 를 붙이면 글자를 눌러 고칠 수 있습니다. Enter = 줄바꿈 */
 (function(){
   if(!/[?&]edit(=|&|$)/.test(location.search)) return;
-  var SEL='.hero-title .line,.hero-kr,.ring-val,.intro p,.stage h2,.stage p,.stage .eyebrow,.ch-title,.lead,.story p,.blk p,.n span,.partners th,.partners td,.closing h2,.closing p,.go .pill,.cs-big,.cs-ax,.cs-name,.cs-one,.cs-impact,.cs-head .ch-title,.cs-sum b';
+  var SEL='.hero-title .line,.hero-kr,.ring-val,.hero-intro,.intro p,.stage h2,.stage p,.stage .eyebrow,.ch-title,.lead,.story p,.blk p,.n span,.partners th,.partners td,.closing h2,.closing p,.go .pill,.cs-big,.cs-ax,.cs-name,.cs-one,.cs-impact,.cs-head .ch-title,.cs-sum b,.hk-pill';
   document.body.classList.add('editing');
   document.querySelectorAll(SEL).forEach(function(el){ el.setAttribute('contenteditable','true'); });
   // 편집 중에는 버튼·링크가 열리지 않게
@@ -724,6 +693,9 @@
     doc.querySelectorAll('.cs-card').forEach(function(el){ el.setAttribute('aria-selected','false'); });
     doc.querySelectorAll('.cs-panel').forEach(function(el){ el.setAttribute('hidden',''); });
     doc.querySelectorAll('.cs-cards').forEach(function(el){ el.classList.remove('has-sel'); });
+    doc.querySelectorAll('.cs-modal').forEach(function(el){ el.setAttribute('hidden',''); });
+    doc.querySelectorAll('.hk').forEach(function(el){ el.style.removeProperty('transform'); });
+    var bb=doc.querySelector('body'); bb.classList.remove('modal-open'); if(!bb.className) bb.removeAttribute('class');
     return '<!DOCTYPE html>'+String.fromCharCode(10)+doc.outerHTML;
   };
   var bar=document.createElement('div'); bar.className='edit-bar';
