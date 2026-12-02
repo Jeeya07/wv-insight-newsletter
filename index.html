@@ -150,6 +150,70 @@
   .go .pill{white-space:nowrap;text-transform:none;letter-spacing:-.01em;font-size:13.5px;line-height:1.45;padding:11px 18px}
   .go .arrow{flex:none}
 
+  /* ── 사례 카드 (누르면 상세가 열림) ── */
+  .cases{padding:120px 0 130px;border-bottom:1px solid var(--line)}
+  .cases-h{margin-top:18px;font-family:var(--serif);font-weight:900;font-size:clamp(30px,4.2vw,54px);line-height:1.25;letter-spacing:-.03em}
+  .cases-lede{margin-top:18px;font-size:16px;color:var(--grey-600)}
+  .cs-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,2.2vw,26px);margin-top:clamp(40px,5vw,60px)}
+  .cs-card{grid-column:span 2;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;background:var(--paper);border:2px solid #7d7a80;padding:0;min-width:0;
+    transition:border-color .2s,box-shadow .2s,transform .25s,opacity .25s;-webkit-tap-highlight-color:transparent}
+  .cs-card.half{grid-column:span 3}
+  .cs-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px -18px rgba(17,18,34,.35)}
+  .cs-card:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  .cs-card[aria-selected="true"]{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange)}
+  .cs-cards.has-sel .cs-card[aria-selected="false"]{opacity:.62}
+  .cs-cards.has-sel .cs-card[aria-selected="false"]:hover{opacity:1}
+  .cs-vis{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#2a2a35}
+  .cs-card.half .cs-vis{aspect-ratio:16/8}
+  .cs-vis img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+  .cs-card:hover .cs-vis img{transform:scale(1.04)}
+  .cs-vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,18,34,0) 35%,rgba(17,18,34,.62) 100%)}
+  .cs-big{position:absolute;left:22px;bottom:16px;z-index:1;display:flex;align-items:flex-end;gap:10px;font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(56px,6vw,88px);line-height:.85;letter-spacing:-.05em;color:var(--orange-500)}
+  .cs-big small{font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.01em;color:#fff;line-height:1.3;padding-bottom:4px}
+  .cs-txt{display:flex;flex-direction:column;flex:1;padding:24px 24px 20px}
+  .cs-ax{font-family:'Inter','Noto Sans KR',monospace;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#c44a12}
+  .cs-name{margin-top:12px;font-family:'Noto Sans KR',sans-serif;font-size:clamp(20px,1.7vw,24px);font-weight:700;letter-spacing:-.03em;line-height:1.35}
+  .cs-one{margin-top:10px;font-size:15px;line-height:1.7;color:var(--grey-700)}
+  .cs-impact{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--grey-600);display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:4px}
+  .cs-impact b{font-family:'Inter','Noto Sans KR',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.03em;color:#c44a12}
+  .cs-more{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);margin-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;color:var(--grey-700)}
+  .cs-more::after{content:"+";font-size:22px;font-weight:500;line-height:1;transition:transform .2s}
+  .cs-card[aria-selected="true"] .cs-more{color:#c44a12}
+  .cs-card[aria-selected="true"] .cs-more::after{content:"×"}
+  .cs-panel{margin-top:clamp(28px,3vw,40px);background:var(--white);border:2px solid var(--orange);padding:clamp(28px,4vw,56px);animation:csIn .35s var(--ease)}
+  @keyframes csIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .cs-head .ch-title{font-size:clamp(36px,4.6vw,64px)}
+  .cs-body{margin-top:40px;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start}
+  .cs-photo img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .cs-photo figcaption{margin-top:8px;font-size:13px;color:var(--grey-600)}
+  .cs-photo figcaption b{color:var(--midnight);font-weight:700}
+  .cs-sum{font-family:var(--serif);font-size:clamp(20px,2vw,24px);line-height:1.5;letter-spacing:-.02em}
+  .cs-sum b{font-weight:700;color:var(--midnight)}
+  .cs-sum span{display:block;margin-top:6px;font-family:var(--sans);font-size:12.5px;color:var(--grey-500)}
+  .cs-sum+.blk{margin-top:28px}
+  .cs-foot{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+  .cs-foot .go{margin-top:0;display:flex;align-items:center;gap:10px;max-width:100%}
+  .cs-foot .go .pill{flex:0 1 auto;min-width:0;white-space:nowrap;font-size:clamp(14px,1.25vw,16px);font-weight:700;line-height:1.45;padding:15px 24px;border:1.5px solid var(--orange);color:var(--orange);background:var(--white)}
+  .cs-foot .go .arrow{width:54px;height:54px;font-size:21px;background:var(--orange);color:#fff}
+  .cs-foot .go:hover .pill{background:var(--orange);color:#fff}
+  .cs-foot .go:hover .arrow{background:var(--midnight);color:#fff}
+  @media (max-width:720px){.cs-foot{justify-content:stretch}.cs-foot .go{width:100%}.cs-foot .go .pill{flex:1;white-space:normal;font-size:14.5px;padding:13px 16px}.cs-foot .go .arrow{width:48px;height:48px}}
+  @media (max-width:900px){
+    .cs-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-card,.cs-card.half{grid-column:span 1}
+    .cs-card:last-child{grid-column:span 2}
+    .cs-card.half .cs-vis{aspect-ratio:4/3}
+    .cs-card:last-child .cs-vis{aspect-ratio:16/8}
+    .cs-body{grid-template-columns:1fr;gap:36px}
+  }
+  @media (max-width:560px){
+    .cases{padding:84px 0 90px}
+    .cs-cards{grid-template-columns:1fr}
+    .cs-card,.cs-card.half,.cs-card:last-child{grid-column:span 1}
+    .cs-card .cs-vis,.cs-card:last-child .cs-vis{aspect-ratio:4/3}
+    .cs-panel{padding:24px 18px}
+  }
+
   /* ── 마지막: 어두운 섹션 + 커피챗 ── */
   .closing{background:var(--midnight);color:#fff;padding:140px 0 120px;position:relative;overflow:hidden}
   .closing::before{content:"";position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,85,21,.35),rgba(255,85,21,0) 70%)}
@@ -232,11 +296,11 @@
 <nav class="menu" id="menu" aria-label="전체 메뉴">
   <div class="wrap">
     <ol>
-      <li><a href="#k1"><small>01</small>권태사회</a></li>
-      <li><a href="#k2"><small>02</small>라이프 ROI</a></li>
-      <li><a href="#k3"><small>03</small>폼팩터 시프트 × 바이브 워킹</a></li>
-      <li><a href="#k4"><small>04</small>휴먼엣지</a></li>
-      <li><a href="#k5"><small>05</small>리:텐션 전략</a></li>
+      <li><a href="#case-1"><small>01</small>라이프 ROI</a></li>
+      <li><a href="#case-2"><small>02</small>폼팩터 시프트 × 바이브 워킹</a></li>
+      <li><a href="#case-3"><small>03</small>해봄경제</a></li>
+      <li><a href="#case-4"><small>04</small>리:텐션 전략</a></li>
+      <li><a href="#case-5"><small>05</small>안목자본</a></li>
     </ol>
     <a class="go primary menu-cta" href="https://forms.gle/5ejknfkAs5ts3afi9" target="_blank" rel="noopener"><span class="pill">월드비전 담당자와 커피챗 신청하기</span><span class="arrow">↗</span></a>
   </div>
@@ -260,7 +324,7 @@
     <div class="hero-grid">
       <div class="col l" aria-hidden="true">
         <img class="c2" data-speed="0.08" src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20260819/20260819141848-image.jpg" alt="">
-        <img class="c3" data-speed="-0.1" src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20260630/20260630085933-image.jpg" alt="">
+        <img class="c3" data-speed="-0.1" src="https://www.worldvision.or.kr/static/images/contents/support-comp-th01.jpg" alt="">
       </div>
       <div class="mid">
         <h1 class="hero-title" aria-label="Five Keywords in CSR">
@@ -273,7 +337,7 @@
       </div>
       <div class="col r" aria-hidden="true">
         <img class="c4" data-speed="0.1" src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20260825/20260825145732-image.png" alt="">
-        <img class="c5" data-speed="-0.08" src="https://blogthumb.pstatic.net/MjAyNDA0MDNfMTMz/MDAxNzEyMTI4NjE4NDk1.HDgDhm8l6DTOxATu64_-d_L-zvXSylJSDCZlZRoNWL4g.LT5bzk2u6RYyXPRxhVMg5JoYNcqtUa5xUPUPAJ6FCA0g.JPEG/IMG_7760.jpeg?type=w2" alt="" referrerpolicy="no-referrer">
+        <img class="c5" data-speed="-0.08" src="https://www.worldvision.or.kr/static/images/contents/support-comp-th02.jpg" alt="">
       </div>
     </div>
     <div class="hero-sub">아래로 내려 읽어 보세요<b></b></div>
@@ -285,117 +349,115 @@
       <div class="rule"></div>
       <p class="rv">이슈는 빠르게 지나가도 아이의 삶은 천천히 달라집니다.<br>빠르게 바뀌는 사회의 흐름 속에서, <br>기업 사회공헌이 <mark>무엇에 집중해야 하는지</mark> <br>월드비전의 현장 사례와 함께 정리했습니다.<br></p>
       <div class="toc rv">
-        <a class="pill" href="#k1"><b>01</b>권태사회</a>
-        <a class="pill" href="#k2"><b>02</b>라이프 ROI</a>
-        <a class="pill" href="#k3"><b>03</b>폼팩터 시프트</a>
-        <a class="pill" href="#k4"><b>04</b>휴먼엣지</a>
-        <a class="pill" href="#k5"><b>05</b>리:텐션 전략</a>
+        <a class="pill" href="#case-1"><b>01</b>라이프 ROI</a>
+        <a class="pill" href="#case-2"><b>02</b>폼팩터 시프트</a>
+        <a class="pill" href="#case-3"><b>03</b>해봄경제</a>
+        <a class="pill" href="#case-4"><b>04</b>리:텐션 전략</a>
+        <a class="pill" href="#case-5"><b>05</b>안목자본</a>
       </div>
     </div>
   </section>
 
-  <!-- ══════════ 01 ══════════ -->
-  <section class="stage" id="k1">
-    <img data-speed="0.15" src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20261117/20261117153324-image.jpg" alt="한화생명 WE CARE DREAM 약정식에서 청년들과 관계자들이 기념 촬영하는 모습" loading="lazy">
-    <div class="stage-in">
-      <div class="ring"><svg viewBox="0 0 260 260"><circle class="outer" cx="130" cy="130" r="128"/><circle class="inner" cx="130" cy="130" r="104" transform="rotate(-90 130 130)"/><circle class="dot" cx="130" cy="26" r="7"/></svg><span class="ring-val">3년</span></div>
-      <span class="eyebrow stage-kw">Keyword 01 · 권태사회</span>
-      <h2>95명의 청년이 함께합니다</h2>
-      <p>가족돌봄청년과 자립준비청년이 3년 동안 <br>1인당 약 1,000만 원의 자립 목돈을 모읍니다.</p>
-    </div>
-    <span class="credit">사진: 한화생명 제공</span>
-  </section>
-  <section class="chapter">
-    <div class="wrap ch-grid">
-      <div class="rv">
+  <!-- ══════════ 사례 카드 ══════════ -->
+  <section class="cases" id="cases">
+    <div class="wrap">
+      <span class="eyebrow ch-num">Five keywords · Five cases</span>
+      <h2 class="cases-h">키워드마다, 월드비전과 기업이<br>함께 만든 변화가 있습니다.</h2>
+      <p class="cases-lede">카드를 누르면 사례의 문제와 해법, 성과와 파트너를 볼 수 있어요.</p>
+      <div class="cs-cards" role="tablist" aria-label="키워드별 사례">
+      <button class="cs-card" type="button" role="tab" id="tab-1" aria-controls="case-1" aria-selected="false" data-case="case-1">
+        <span class="cs-vis"><img src="https://images.khan.co.kr/article/2026/09/23/news-p.v1.20260923.c2bcb0c6974040c7a77ff5bc44637ac8_P1.png" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="cs-big">9<small>개국 치료비 지원</small></span></span>
+        <span class="cs-txt">
+          <span class="cs-ax">Keyword 01 · 라이프 ROI</span>
+          <span class="cs-name">JYP EDM 치료비지원</span>
+          <span class="cs-one">2021년 아시아 7개국에서 시작해 2024년 말 브라질·멕시코까지 넓혔습니다.</span>
+          <span class="cs-impact"><b>7개국</b> 아시아 2021~ <b>2개국</b> 남미 2024~</span>
+          <span class="cs-more">자세히 보기</span>
+        </span>
+      </button>
+      <button class="cs-card" type="button" role="tab" id="tab-2" aria-controls="case-2" aria-selected="false" data-case="case-2">
+        <span class="cs-vis"><img src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20260630/20260630085933-image.jpg" alt="" loading="lazy"><span class="cs-big">4<small>회 식생활 교육</small></span></span>
+        <span class="cs-txt">
+          <span class="cs-ax">Keyword 02 · 폼팩터 시프트 × 바이브 워킹</span>
+          <span class="cs-name">SK하이닉스 행복도시락</span>
+          <span class="cs-one">매주 전하는 도시락과 AI 건강 리포트, 4회의 식생활 교육으로 아이들의 건강한 성장을 살핍니다.</span>
+          <span class="cs-impact"><b>주 1회</b> 도시락 <b>4개</b> 함께한 기관</span>
+          <span class="cs-more">자세히 보기</span>
+        </span>
+      </button>
+      <button class="cs-card" type="button" role="tab" id="tab-3" aria-controls="case-3" aria-selected="false" data-case="case-3">
+        <span class="cs-vis"><img src="https://cdn.cupnews.kr/news/photo/202604/28875_45244_257.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="cs-big">AI<small>병해충 조기 진단</small></span></span>
+        <span class="cs-txt">
+          <span class="cs-ax">Keyword 03 · 해봄경제</span>
+          <span class="cs-name">딥비전스 AI 식량 안보 협력</span>
+          <span class="cs-one">NGO의 현장 경험과 소셜벤처의 AI 기술을 식량 위기 현장에 먼저 적용합니다.</span>
+          <span class="cs-impact"><b>100여 개국</b> 현장 네트워크 <b>CES 2024</b> 혁신상 기술</span>
+          <span class="cs-more">자세히 보기</span>
+        </span>
+      </button>
+      <button class="cs-card half" type="button" role="tab" id="tab-4" aria-controls="case-4" aria-selected="false" data-case="case-4">
+        <span class="cs-vis"><img src="https://blogthumb.pstatic.net/MjAyNDA0MDNfMTMz/MDAxNzEyMTI4NjE4NDk1.HDgDhm8l6DTOxATu64_-d_L-zvXSylJSDCZlZRoNWL4g.LT5bzk2u6RYyXPRxhVMg5JoYNcqtUa5xUPUPAJ6FCA0g.JPEG/IMG_7760.jpeg?type=w2" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="cs-big">16<small>개국 아시아 투어 무대</small></span></span>
+        <span class="cs-txt">
+          <span class="cs-ax">Keyword 04 · 리:텐션 전략</span>
+          <span class="cs-name">LG디스플레이 희망날개클럽</span>
+          <span class="cs-one">중학교 2학년에 첼로를 처음 잡은 아이가, 16개 아시아 국가를 도는 유스오케스트라 무대에 섰습니다.</span>
+          <span class="cs-impact"><b>4년</b> 대학 수석·전액 장학 <b>중2→대학</b> 장기 지원</span>
+          <span class="cs-more">자세히 보기</span>
+        </span>
+      </button>
+      <button class="cs-card half" type="button" role="tab" id="tab-5" aria-controls="case-5" aria-selected="false" data-case="case-5">
+        <span class="cs-vis"><img src="https://www.worldvision.or.kr/static/images/contents/support-comp-banner.jpg" alt="" loading="lazy"><span class="cs-big">100<small>여 개국 파트너십</small></span></span>
+        <span class="cs-txt">
+          <span class="cs-ax">Keyword 05 · 안목자본</span>
+          <span class="cs-name">월드비전 통합제안서</span>
+          <span class="cs-one">46개국 421개 사업장에서 약 40만 명의 아동과 기업 맞춤형 사업을 만들어 갑니다.</span>
+          <span class="cs-impact"><b>421개</b> 46개국 사업장 <b>6단계</b> 맞춤 제안 과정</span>
+          <span class="cs-more">자세히 보기</span>
+        </span>
+      </button>
+      </div>
+    <div class="cs-panel" id="case-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+      <div class="cs-head">
         <span class="eyebrow ch-num">Keyword 01</span>
-        <h3 class="ch-title">권태사회<small>관심이 떠난 자리에서도, 끝까지 곁을 지킵니다</small></h3>
-        <p class="lead">자극과 이슈는 넘치지만 쉽게 싫증 내는 시대, 새로운 화제보다 끝까지 머무는 깊은 몰입이 가치를 만듭니다.</p>
-      </div>
-      <aside class="side rv">
-        <div class="blk"><span class="lab">PROBLEM</span><p>정책의 관심이 옮겨가도 가족돌봄청년·자립준비청년의 경제적 자립 문제는 그대로 남아 있습니다.</p></div>
-        <div class="blk"><span class="lab">SOLUTION</span><p>3개년 '한화생명 WE CARE DREAM'으로 청년이 매월 8만 원, 한화생명이 매월 20만 원을 더해 저축보험으로 목돈을 만들고, 금융교육·멘토링·청년 커뮤니티를 함께 지원합니다.</p></div>
-        <div class="blk"><span class="lab">RESULT</span>
-          <div class="nums">
-            <div class="n"><b>95<i>명</i></b><span>참여 청년</span></div>
-            <div class="n"><b>1,000<i>만원</i></b><span>1인당 형성 목돈(약)</span></div>
-            <div class="n"><b>3<i>년</i></b><span>장기 지원 기간</span></div>
-          </div>
-        </div>
-        <div class="blk"><span class="lab">PARTNERS</span>
-          <table class="partners">
-            <tr><th>한화생명</th><td>저축보험 월 20만 원 추가 지원</td></tr>
-            <tr><th>한화생명금융서비스</th><td>협력기관 · 사업 공동 참여</td></tr>
-            <tr><th>사회연대은행</th><td>자립준비청년 55명 지원</td></tr>
-            <tr class="wv"><th>월드비전</th><td>가족돌봄청년 40명 저축보험 연계 · 1년 차 144명 지원 계획</td></tr>
-          </table>
-        </div>
-        <div class="blk ifyou"><span class="lab">PARTNERSHIP IDEA · 이런 기업이라면</span><p><b>금융·보험 기업</b>이라면, 청년 저축 매칭과 금융교육으로 함께할 수 있어요.</p></div>
-        <a class="go" href="https://www.worldvision.or.kr/supportGuide/enterpriseSupportNewsDetail?newsIdx=120" target="_blank" rel="noopener"><span class="pill">한화생명 X 월드비전 | 가족돌봄·자립준비청년 지원 확인하기</span><span class="arrow">↗</span></a>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ══════════ 02 ══════════ -->
-  <section class="stage" id="k2">
-    <img data-speed="0.15" src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20260819/20260819141848-image.jpg" alt="KLPGA 드림위드버디와 함께하는 꿈날개 클래스 참가자들" loading="lazy">
-    <div class="stage-in">
-      <div class="ring"><svg viewBox="0 0 260 260"><circle class="outer" cx="130" cy="130" r="128"/><circle class="inner" cx="130" cy="130" r="104" transform="rotate(-90 130 130)"/><circle class="dot" cx="130" cy="26" r="7"/></svg><span class="ring-val">4개 기관 협력</span></div>
-      <span class="eyebrow stage-kw">Keyword 02 · 라이프 ROI</span>
-      <h2>선수의 버디 하나가 꿈이 됩니다</h2>
-      <p>문화·예술·체육을 꿈꾸는 학생 24명이 <br>골프 코치를 만나고 대회 코스를 직접 걸었습니다.</p>
-    </div>
-    <span class="credit">사진: 월드비전 기업후원 소식</span>
-  </section>
-  <section class="chapter">
-    <div class="wrap ch-grid">
-      <div class="rv">
-        <span class="eyebrow ch-num">Keyword 02</span>
         <h3 class="ch-title">라이프 ROI<small>지원 건수보다, 한 아이의 삶이 달라진 변화</small></h3>
         <p class="lead">돈·시간·관계까지 '투자 대비 삶의 실질적 변화율'을 따지는 합리적 태도입니다.</p>
       </div>
-      <aside class="side rv">
-        <div class="blk"><span class="lab">PROBLEM</span><p>지원 성과를 '몇 명에게 얼마'로만 세면, 한 아이의 진로와 삶이 실제로 달라졌는지는 보이지 않습니다.</p></div>
-        <div class="blk"><span class="lab">SOLUTION</span><p>KLPGA 선수들이 버디 1개당 약정 금액을 적립하고 메디힐 기부금을 더해 월드비전에 전달합니다. <br><br>학생들은 '꿈날개 클래스'에서 골프 코치 강연을 듣고 대회 코스를 직접 관람했습니다.</p></div>
+      <div class="cs-body">
+        <div>
+          <p class="cs-sum"><b>수술비 걱정에 멈춘 치료를 다시 잇습니다</b><span>사진: 월드비전 멕시코 제공(스포츠경향)</span></p>
+        <div class="blk"><span class="lab">PROBLEM</span><p>어려운 가정 형편과 비싼 수술비 걱정 때문에 중증 질환 아동이 제때 치료를 받지 못합니다. 지원 건수만으로는 한 아이의 생명이 지켜졌는지 보이지 않습니다.</p></div>
+        <div class="blk"><span class="lab">SOLUTION</span><p>JYP엔터테인먼트의 'EDM(Every Dream Matters! : 세상의 모든 꿈은 소중하다)' 치료비지원 사업으로 중증 질환 아동의 치료비를 지원합니다. <br><br>멕시코에서는 협력 병원이 가정의 경제적 어려움을 먼저 확인하고 월드비전이 함께 심사해, 아동을 전문 치료·수술·의료 보조기구·암 치료로 연결합니다.</p></div>
         <div class="blk"><span class="lab">RESULT</span>
-          <div class="nums two">
-            <div class="n"><b>24<i>명</i></b><span>꿈날개 클래스 참가 학생</span></div>
-            <div class="n"><b>4<i>개</i></b><span>함께한 기관</span></div>
+          <div class="nums">
+            <div class="n"><b>7<i>개국</i></b><span>2021년부터 지원한 아시아 국가</span></div>
+            <div class="n"><b>2<i>개국</i></b><span>2024년 말 넓힌 남미(브라질·멕시코)</span></div>
+            <div class="n"><b>5.5<i>억 원</i></b><span>2026년 멕시코 의료지원 기부</span></div>
           </div>
         </div>
+        </div>
+        <div>
         <div class="blk"><span class="lab">PARTNERS</span>
           <table class="partners">
-            <tr><th>KLPGA</th><td>선수 버디 기금 적립 · 클래스 주관</td></tr>
-            <tr><th>메디힐</th><td>기부금 추가 · 골프단 코치 강연</td></tr>
-            <tr><th>SBS골프</th><td>클래스 공동 진행</td></tr>
-            <tr class="wv"><th>월드비전</th><td>기금 전달처 · 꿈날개 참가 학생 연계</td></tr>
+            <tr><th>JYP엔터테인먼트</th><td>EDM 치료비지원 사업 · 멕시코 4억 5천만 원</td></tr>
+            <tr><th>박진영</th><td>멕시코 의료지원 개인 기부 1억 원</td></tr>
+            <tr><th>멕시코월드비전</th><td>협력 병원 연계 · 수혜 아동 심사</td></tr>
+            <tr class="wv"><th>월드비전</th><td>사업 운영 · 수혜 아동 심사</td></tr>
           </table>
         </div>
-        <div class="blk ifyou"><span class="lab">PARTNERSHIP IDEA · 이런 기업이라면</span><p><b>스포츠·뷰티 브랜드</b>라면, 경기 기록이나 판매와 연계한 기부로 아이들의 진로 체험을 도울 수 있어요.</p></div>
-        <a class="go" href="https://www.worldvision.or.kr/supportGuide/enterpriseSupportNewsDetail?newsIdx=90" target="_blank" rel="noopener"><span class="pill">KLPGA X 메디힐 X 월드비전 | ‘드림위드버디와 꿈날개 클래스’ 확인하기</span><span class="arrow">↗</span></a>
-      </aside>
+        <div class="blk ifyou"><span class="lab">PARTNERSHIP IDEA · 이런 기업이라면</span><p><b>엔터테인먼트·팬덤 기반 기업</b>이라면, 팬들의 응원을 한 아이의 생명을 지키는 치료비로 이어갈 수 있어요.</p></div>
+        </div>
+      </div>
+      <div class="cs-foot"><a class="go" href="https://blog.naver.com/wvfamily/224013556747?trackingCode=blog_bloghome_searchlist" target="_blank" rel="noopener"><span class="pill">JYP X 월드비전 | 브라질·멕시코 아동 치료비 지원 사업 확인하기</span><span class="arrow">↗</span></a></div>
     </div>
-  </section>
-
-  <!-- ══════════ 03 ══════════ -->
-  <section class="stage" id="k3">
-    <img data-speed="0.15" src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20260630/20260630085933-image.jpg" alt="행복쿡 푸드탐험대에서 아동들과 SK하이닉스 구성원 봉사단이 기념 촬영하는 모습" loading="lazy">
-    <div class="stage-in">
-      <div class="ring"><svg viewBox="0 0 260 260"><circle class="outer" cx="130" cy="130" r="128"/><circle class="inner" cx="130" cy="130" r="104" transform="rotate(-90 130 130)"/><circle class="dot" cx="130" cy="26" r="7"/></svg><span class="ring-val">4회의 식생활 교육</span></div>
-      <span class="eyebrow stage-kw">Keyword 03 · 폼팩터 시프트 × 바이브 워킹</span>
-      <h2>도시락에 AI 영양사를 더했습니다</h2>
-      <p>매주 전하는 도시락과 AI 건강 리포트, <br>4회의 식생활 교육으로 아이들의 건강한 성장을 살핍니다.</p>
-    </div>
-    <span class="credit">사진: 월드비전 제공</span>
-  </section>
-  <section class="chapter">
-    <div class="wrap ch-grid">
-      <div class="rv">
-        <span class="eyebrow ch-num">Keyword 03</span>
+    <div class="cs-panel" id="case-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <div class="cs-head">
+        <span class="eyebrow ch-num">Keyword 02</span>
         <h3 class="ch-title">폼팩터 시프트 × 바이브 워킹<small>기술과 사람이 하나의 흐름으로 일합니다</small></h3>
         <p class="lead">성능 경쟁을 넘어 전달 형식(Form-factor)을 바꾸고, AI와 사람이 하나의 업무 흐름으로 결합해 시너지를 내는 혁신입니다.</p>
       </div>
-      <aside class="side rv">
+      <div class="cs-body">
+        <div>
+          <p class="cs-sum"><b>도시락에 AI 영양사를 더했습니다</b><span>사진: 월드비전 제공</span></p>
         <div class="blk"><span class="lab">PROBLEM</span><p>도시락을 전달하는 것만으로는 아이들의 식습관과 건강한 성장까지 살피기 어렵습니다.</p></div>
         <div class="blk"><span class="lab">SOLUTION</span><p>주 1회 도시락에 'AI 영양사'를 결합해, 식사 정보를 입력하면 건강 리포트와 맞춤 식단을 받습니다. 영양교육 2회와 농촌·목장 체험 '푸드탐험대' 2회로 이어지는 '행복쿡' 프로그램도 운영했습니다.</p></div>
         <div class="blk"><span class="lab">RESULT</span>
@@ -405,6 +467,8 @@
             <div class="n"><b>4<i>개</i></b><span>함께한 기관</span></div>
           </div>
         </div>
+        </div>
+        <div>
         <div class="blk"><span class="lab">PARTNERS</span>
           <table class="partners">
             <tr><th>SK하이닉스</th><td>행복나눔기금 · 구성원 봉사단 참여</td></tr>
@@ -414,72 +478,50 @@
           </table>
         </div>
         <div class="blk ifyou"><span class="lab">PARTNERSHIP IDEA · 이런 기업이라면</span><p><b>IT·기술 기업</b>이라면, 자사 기술을 돌봄 현장에 연결해 지원을 더 정교하게 만들 수 있어요.</p></div>
-        <a class="go" href="https://www.worldvision.or.kr/supportGuide/enterpriseSupportNewsDetail?newsIdx=64" target="_blank" rel="noopener"><span class="pill">SK하이닉스 X 월드비전 | 행복도시락 사업 확인하기</span><span class="arrow">↗</span></a>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ══════════ 04 ══════════ -->
-  <section class="stage" id="k4">
-    <img data-speed="0.15" src="https://www.worldvision.or.kr/uploads/crosseditor/cms/20260825/20260825145732-image.png" alt="우리아이 든든아침 업무협약식에서 세 기관 관계자들이 기념 촬영하는 모습" loading="lazy">
-    <div class="stage-in">
-      <div class="ring"><svg viewBox="0 0 260 260"><circle class="outer" cx="130" cy="130" r="128"/><circle class="inner" cx="130" cy="130" r="104" transform="rotate(-90 130 130)"/><circle class="dot" cx="130" cy="26" r="7"/></svg><span class="ring-val">175명</span></div>
-      <span class="eyebrow stage-kw">Keyword 04 · 휴먼엣지</span>
-      <h2>함께 먹는 아침이 위기를 먼저 봅니다</h2>
-      <p>강원 11개 초등학교의 결식 우려 아동 175명에게 <br>주 5일 아침과 따뜻한 돌봄을 전합니다.</p>
-    </div>
-    <span class="credit">사진: 강원특별자치도교육청 제공</span>
-  </section>
-  <section class="chapter">
-    <div class="wrap ch-grid">
-      <div class="rv">
-        <span class="eyebrow ch-num">Keyword 04</span>
-        <h3 class="ch-title">휴먼엣지<small>데이터가 놓치는 마음을 사람이 살핍니다</small></h3>
-        <p class="lead">모든 것이 자동화될수록 결국 차별화를 만드는 것은 인간의 세심한 손길과 진정성 있는 과정입니다.</p>
+        </div>
       </div>
-      <aside class="side rv">
-        <div class="blk"><span class="lab">PROBLEM</span><p>결식 우려 아동의 닫힌 마음과 가정의 위기 신호는 데이터만으로 알아채기 어렵습니다.</p></div>
-        <div class="blk"><span class="lab">SOLUTION</span><p>'우리아이 든든아침'으로 강원 8개 시·군 11개 초등학교의 결식 우려 아동에게 주 5일 아침식사를 지원하고, 정서적 돌봄과 위기 상황 모니터링을 함께 진행합니다.</p></div>
-        <div class="blk"><span class="lab">RESULT</span>
+      <div class="cs-foot"><a class="go" href="https://www.worldvision.or.kr/supportGuide/enterpriseSupportNewsDetail?newsIdx=64" target="_blank" rel="noopener"><span class="pill">SK하이닉스 X 월드비전 | 행복도시락 사업 확인하기</span><span class="arrow">↗</span></a></div>
+    </div>
+    <div class="cs-panel" id="case-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <div class="cs-head">
+        <span class="eyebrow ch-num">Keyword 03</span>
+        <h3 class="ch-title">해봄경제<small>완벽한 계획보다, 먼저 해 보는 실행력</small></h3>
+        <p class="lead">AI로 실행 장벽이 낮아진 시대, 완벽한 계획보다 작게라도 먼저 시도해 검증된 결과를 자산으로 축적하는 실행력입니다.</p>
+      </div>
+      <div class="cs-body">
+        <div>
+          <p class="cs-sum"><b>AI가 작물의 병을 먼저 찾아냅니다</b><span>사진: 컵뉴스</span></p>
+        <div class="blk"><span class="lab">PROBLEM</span><p>기후위기로 식량 문제가 깊어지지만, 현지 농가는 작물의 병해충을 제때 알아채기 어렵습니다. 새로운 기술이 현장에서 통할지도 미리 알기 어렵습니다.</p></div>
+        <div class="blk"><span class="lab">SOLUTION</span><p>월드비전은 2026년 4월 농업 AI 소셜벤처 딥비전스와 업무협약을 맺었습니다. 작물의 생육 상태를 분석해 병해충을 조기에 진단하는 AI 솔루션을 국제개발협력 현장에 적용하고, 기후 대응형 농업 모델과 현지 농업인 디지털 교육을 함께 추진합니다.</p></div>
+        <div class="blk"><span class="lab">KEY POINTS</span>
           <div class="nums">
-            <div class="n"><b>175<i>명</i></b><span>강원 지원 아동</span></div>
-            <div class="n"><b>11<i>곳</i></b><span>참여 초등학교</span></div>
-            <div class="n"><b>387<i>명</i></b><span>인천·강원 2학기 전체</span></div>
+            <div class="n"><b>100<i>여 개국</i></b><span>월드비전 글로벌 사업 네트워크</span></div>
+            <div class="n"><b>3<i>개</i></b><span>공동 추진 분야</span></div>
+            <div class="n"><b>CES<i>2024</i></b><span>딥비전스 기술 혁신상 수상</span></div>
           </div>
         </div>
+        </div>
+        <div>
         <div class="blk"><span class="lab">PARTNERS</span>
           <table class="partners">
-            <tr><th>우리금융미래재단</th><td>사업 기획 · 예산 지원 · 평가</td></tr>
-            <tr><th>강원특별자치도교육청</th><td>행정 지원</td></tr>
-            <tr><th>지역 소상공인</th><td>조식 공급</td></tr>
-            <tr class="wv"><th>월드비전</th><td>사업 운영 · 관리 · 모니터링</td></tr>
+            <tr><th>딥비전스</th><td>AI 작물 모니터링 · 병해충 진단 기술 '비전플러스'</td></tr>
+            <tr class="wv"><th>월드비전</th><td>글로벌 현장 네트워크 · 지역별 '라스트 마일' 실행</td></tr>
           </table>
         </div>
-        <div class="blk ifyou"><span class="lab">PARTNERSHIP IDEA · 이런 기업이라면</span><p><b>지역 기반 기업</b>이라면, 지역 소상공인과 함께 아이들의 아침 한 끼를 책임질 수 있어요.</p></div>
-        <a class="go" href="https://www.worldvision.or.kr/supportGuide/enterpriseSupportNewsDetail?newsIdx=91" target="_blank" rel="noopener"><span class="pill">우리금융미래재단 X 월드비전 | 결식 우려 아동 175명 조식 지원 사업 확인하기</span><span class="arrow">↗</span></a>
-      </aside>
+        <div class="blk ifyou"><span class="lab">PARTNERSHIP IDEA · 이런 기업이라면</span><p><b>기술 스타트업·소셜벤처</b>라면, 자사 기술을 월드비전 현장에 먼저 적용해 실제 문제 해결로 이어지는지 확인할 수 있어요.</p></div>
+        </div>
+      </div>
+      <div class="cs-foot"><a class="go" href="https://www.cupnews.kr/news/articleView.html?idxno=28875" target="_blank" rel="noopener"><span class="pill">딥비전스 X 월드비전 | AI 기반 식량 안보 협력 확인하기</span><span class="arrow">↗</span></a></div>
     </div>
-  </section>
-
-  <!-- ══════════ 05 ══════════ -->
-  <section class="stage" id="k5">
-    <img data-speed="0.15" src="https://blogthumb.pstatic.net/MjAyNDA0MDNfMTMz/MDAxNzEyMTI4NjE4NDk1.HDgDhm8l6DTOxATu64_-d_L-zvXSylJSDCZlZRoNWL4g.LT5bzk2u6RYyXPRxhVMg5JoYNcqtUa5xUPUPAJ6FCA0g.JPEG/IMG_7760.jpeg?type=w2" alt="꿈날개클럽 출신 첼리스트 후원 아동의 연주 모습" loading="lazy" referrerpolicy="no-referrer">
-    <div class="stage-in">
-      <div class="ring"><svg viewBox="0 0 260 260"><circle class="outer" cx="130" cy="130" r="128"/><circle class="inner" cx="130" cy="130" r="104" transform="rotate(-90 130 130)"/><circle class="dot" cx="130" cy="26" r="7"/></svg><span class="ring-val">4년간 지원</span></div>
-      <span class="eyebrow stage-kw">Keyword 05 · 리:텐션 전략</span>
-      <h2>중학생의 첫 첼로가 세계 무대로</h2>
-      <p>중학교 2학년에 첼로를 처음 잡은 아이가, <br>16개 아시아 국가를 도는 유스오케스트라 무대에 섰습니다.</p>
-    </div>
-    <span class="credit">사진: 월드비전 블로그</span>
-  </section>
-  <section class="chapter">
-    <div class="wrap ch-grid">
-      <div class="rv">
-        <span class="eyebrow ch-num">Keyword 05</span>
+    <div class="cs-panel" id="case-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+      <div class="cs-head">
+        <span class="eyebrow ch-num">Keyword 04</span>
         <h3 class="ch-title">리:텐션 전략<small>새로운 아이보다, 지금의 아이가 자립할 때까지</small></h3>
         <p class="lead">신규 고객 유치보다 기존 관계가 오랫동안 머물며 성장하도록 돕는 깊이 있는 유지 전략입니다.</p>
       </div>
-      <aside class="side rv">
+      <div class="cs-body">
+        <div>
+          <p class="cs-sum"><b>중학생의 첫 첼로가 세계 무대로</b><span>사진: 월드비전 블로그</span></p>
         <div class="blk"><span class="lab">PROBLEM</span><p>재능이 있어도 악기값·레슨비 같은 부담 앞에서 꿈을 접는 아이들이 많습니다. 한 아이가 자립하기까지는 수년간의 꾸준한 뒷받침이 필요합니다.</p></div>
         <div class="blk"><span class="lab">SOLUTION</span><p>꿈과 재능이 있는 청소년이 꿈을 포기하지 않도록 체계적으로 지원하는 '꿈날개클럽'. 중학교 2학년에 첼로를 처음 잡은 수빈 양은 대학을 마칠 때까지 꿈을 이어 갔습니다.</p></div>
         <div class="blk"><span class="lab">RESULT</span>
@@ -488,6 +530,8 @@
             <div class="n"><b>16<i>개국</i></b><span>유스오케스트라 아시아 투어 합격</span></div>
           </div>
         </div>
+        </div>
+        <div>
         <div class="blk"><span class="lab">PARTNERS</span>
           <table class="partners">
             <tr><th>LG디스플레이</th><td>중학교부터 대학교까지 희망날개클럽 지원</td></tr>
@@ -495,8 +539,43 @@
           </table>
         </div>
         <div class="blk ifyou"><span class="lab">PARTNERSHIP IDEA · 이런 기업이라면</span><p><b>오래 갈 사회공헌을 찾는 기업</b>이라면, 임직원과 함께 한 아이의 성장을 중학교부터 대학까지 지켜볼 수 있어요.</p></div>
-        <a class="go" href="https://blog.naver.com/wvfamily/223427936191?trackingCode=blog_bloghome_searchlist" target="_blank" rel="noopener"><span class="pill">LG디스플레이 X 월드비전 | 중학교부터 대학교까지, 희망날개클럽 사업 확인하기</span><span class="arrow">↗</span></a>
-      </aside>
+        </div>
+      </div>
+      <div class="cs-foot"><a class="go" href="https://blog.naver.com/wvfamily/223427936191?trackingCode=blog_bloghome_searchlist" target="_blank" rel="noopener"><span class="pill">LG디스플레이 X 월드비전 | 중학교부터 대학교까지, 희망날개클럽 사업 확인하기</span><span class="arrow">↗</span></a></div>
+    </div>
+    <div class="cs-panel" id="case-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+      <div class="cs-head">
+        <span class="eyebrow ch-num">Keyword 05</span>
+        <h3 class="ch-title">안목자본<small>무엇을 고를지 아는 것이 경쟁력입니다</small></h3>
+        <p class="lead">AI가 답을 쏟아내는 시대일수록 무엇을 고르고 어떻게 기준을 세울지 결정하는 '검증된 판단력'이 곧 경쟁력입니다.</p>
+      </div>
+      <div class="cs-body">
+        <div>
+          <p class="cs-sum"><b>기업에 맞는 사회공헌을 함께 고릅니다</b><span>사진: 월드비전 기업후원 소개</span></p>
+        <div class="blk"><span class="lab">PROBLEM</span><p>남들이 하는 방식을 무작정 따라 하는 것만으로는 기업만의 고유한 사회공헌 가치를 만들기 어렵습니다.</p></div>
+        <div class="blk"><span class="lab">SOLUTION</span><p>월드비전은 기업의 사회공헌 방향을 분석해 맞춤형 사업을 제안하고, 협약·사업 수행·모니터링·평가와 보고까지 6단계로 함께합니다. 성과는 자체 임팩트 평가 프로그램 EPICS로 측정합니다.</p></div>
+        <div class="blk"><span class="lab">RESULT</span>
+          <div class="nums">
+            <div class="n"><b>100<i>여 개국</i></b><span>함께 일하는 나라</span></div>
+            <div class="n"><b>4<i>만여 명</i></b><span>전 세계 월드비전 직원</span></div>
+            <div class="n"><b>421<i>개</i></b><span>46개국 사업장</span></div>
+          </div>
+        </div>
+        </div>
+        <div>
+        <div class="blk"><span class="lab">WAYS TO JOIN · 참여 방법</span>
+          <table class="partners">
+            <tr><th>기금 후원</th><td>국내·해외 사업 맞춤형 매칭 그랜트</td></tr>
+            <tr><th>공익 연계 마케팅</th><td>상품 판매액·수익 일부 후원</td></tr>
+            <tr><th>임직원 참여 캠페인</th><td>급여 공제 · 임직원 봉사</td></tr>
+            <tr><th>물품 후원</th><td>신용카드 포인트 · 물품 후원</td></tr>
+          </table>
+        </div>
+        <div class="blk ifyou"><span class="lab">PARTNERSHIP IDEA · 이런 기업이라면</span><p><b>사회공헌 방향을 새로 정하는 기업</b>이라면, 통합제안서에서 기업에 맞는 사업 모델부터 확인해 보세요.</p></div>
+        </div>
+      </div>
+      <div class="cs-foot"><a class="go" href="https://www.worldvision.or.kr/supportGuide/enterpriseSupportInfo?tabScrollYn=Y" target="_blank" rel="noopener"><span class="pill">월드비전 통합제안서 확인하기</span><span class="arrow">↗</span></a></div>
+    </div>
     </div>
   </section>
 
@@ -518,7 +597,7 @@
 
 <footer>
   <div class="wrap">
-    <span>월드비전 기업파트너십팀 · 임팩트 파트너십 뉴스레터 · 사진·수치 출처: 각 키워드에 연결된 월드비전 기업후원 소식·블로그 게시물</span>
+    <span>월드비전 기업파트너십팀 · 임팩트 파트너십 뉴스레터 · 사진·수치 출처: 각 키워드에 연결된 월드비전 기업후원 소식·블로그·기업후원 소개 페이지, 컵뉴스(2026.4.7), 스포츠경향(2026.9.23)</span>
     <a href="https://www.worldvision.or.kr" target="_blank" rel="noopener">worldvision.or.kr</a>
   </div>
 </footer>
@@ -583,10 +662,33 @@
 })();
 </script>
 <script>
+/* 사례 카드: 한 번에 하나의 상세만 열고, 같은 카드를 다시 누르면 닫습니다 */
+(function(){
+  var wrap=document.querySelector('.cs-cards'); if(!wrap) return;
+  var cards=[].slice.call(document.querySelectorAll('.cs-card')), panels=[].slice.call(document.querySelectorAll('.cs-panel'));
+  function select(id,scroll){
+    cards.forEach(function(c){ c.setAttribute('aria-selected',String(c.getAttribute('data-case')===id)); });
+    panels.forEach(function(p){ p.hidden=p.id!==id; });
+    wrap.classList.toggle('has-sel',!!id);
+    if(id&&scroll) document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  cards.forEach(function(c){
+    c.addEventListener('click',function(e){
+      if(document.body.classList.contains('editing')&&e.target.closest('[contenteditable]')) return;
+      var id=c.getAttribute('data-case'), open=c.getAttribute('aria-selected')==='true';
+      select(open?null:id,!open);
+    });
+  });
+  document.querySelectorAll('a[href^="#case-"]').forEach(function(a){
+    a.addEventListener('click',function(e){ var id=a.getAttribute('href').slice(1); if(document.getElementById(id)){ e.preventDefault(); select(id,true); } });
+  });
+})();
+</script>
+<script>
 /* 편집 모드: 주소 끝에 ?edit 를 붙이면 글자를 눌러 고칠 수 있습니다. Enter = 줄바꿈 */
 (function(){
   if(!/[?&]edit(=|&|$)/.test(location.search)) return;
-  var SEL='.hero-title .line,.hero-kr,.ring-val,.intro p,.stage h2,.stage p,.stage .eyebrow,.ch-title,.lead,.story p,.blk p,.n span,.partners th,.partners td,.closing h2,.closing p,.go .pill';
+  var SEL='.hero-title .line,.hero-kr,.ring-val,.intro p,.stage h2,.stage p,.stage .eyebrow,.ch-title,.lead,.story p,.blk p,.n span,.partners th,.partners td,.closing h2,.closing p,.go .pill,.cs-big,.cs-ax,.cs-name,.cs-one,.cs-impact,.cs-head .ch-title,.cs-sum b';
   document.body.classList.add('editing');
   document.querySelectorAll(SEL).forEach(function(el){ el.setAttribute('contenteditable','true'); });
   // 편집 중에는 버튼·링크가 열리지 않게
@@ -609,6 +711,9 @@
     var b=doc.querySelector('body'); ['editing','open-menu'].forEach(function(c){ b.classList.remove(c); }); if(!b.className) b.removeAttribute('class');
     doc.querySelectorAll('.on').forEach(function(el){ el.classList.remove('on'); });
     doc.querySelectorAll('.solid').forEach(function(el){ el.classList.remove('solid'); });
+    doc.querySelectorAll('.cs-card').forEach(function(el){ el.setAttribute('aria-selected','false'); });
+    doc.querySelectorAll('.cs-panel').forEach(function(el){ el.setAttribute('hidden',''); });
+    doc.querySelectorAll('.cs-cards').forEach(function(el){ el.classList.remove('has-sel'); });
     return '<!DOCTYPE html>'+String.fromCharCode(10)+doc.outerHTML;
   };
   var bar=document.createElement('div'); bar.className='edit-bar';
